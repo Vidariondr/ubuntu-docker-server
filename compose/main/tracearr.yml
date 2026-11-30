@@ -32,7 +32,7 @@ services:
         condition: service_healthy
 
   tracearr-timescale:
-    image: timescale/timescaledb-ha:pg18.7-ts2.32.1
+    image: timescale/timescaledb-ha:pg18
     container_name: tracearr-timescale
     networks:
       docker_network:
@@ -66,7 +66,7 @@ services:
       retries: 5
 
   tracearr-redis:
-    image: redis:8.12.0-alpine
+    image: redis
     container_name: tracearr-redis
     networks:
       docker_network:
