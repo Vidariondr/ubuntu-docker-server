@@ -5,8 +5,14 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
-      socket_proxy:
+      socket_proxy_dozzle:
         ipv4_address: ${IP_DOZZLE_PROXY}
       docker_network:
         ipv4_address: ${IP_DOZZLE}
@@ -15,4 +21,4 @@ services:
     environment:
       DOZZLE_LEVEL: "info"
       DOZZLE_FILTER: "status=running"
-      DOCKER_HOST: "tcp://socket-proxy:${SOCKET_PROXY_PORT}"
+      DOCKER_HOST: "tcp://socket-proxy-dozzle:${SOCKET_PROXY_PORT}"

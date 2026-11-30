@@ -1,9 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "config:recommended",
     "docker:enableMajor"
   ],
+  "configMigration": true,
   "enabledManagers": [
     "docker-compose",
     "regex"

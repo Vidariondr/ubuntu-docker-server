@@ -1,10 +1,17 @@
 services:
   prowlarr:
-    image: linuxserver/prowlarr:3.1.0
+    image: lscr.io/linuxserver/prowlarr:3.1.0
     container_name: prowlarr
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m
     network_mode: "service:gluetun"
     volumes:
       - '${DOCKERDIR}/appdata/prowlarr:/config'

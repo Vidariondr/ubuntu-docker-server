@@ -4,6 +4,13 @@ services:
       docker_network:
         ipv4_address: ${IP_PIHOLE}
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m
     container_name: pihole
     image: pihole/pihole:2026.11.0
     ports:

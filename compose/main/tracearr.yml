@@ -8,6 +8,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped 
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m
     ports:
       - "${TRACEARR_EXT_PORT}:${TRACEARR_INT_PORT}"
     environment:
@@ -25,7 +32,7 @@ services:
         condition: service_healthy
 
   tracearr-timescale:
-    image: timescale/timescaledb-ha:pg18
+    image: timescale/timescaledb-ha:pg18.7-ts2.32.1
     container_name: tracearr-timescale
     networks:
       docker_network:
@@ -33,6 +40,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped 
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 1g
     shm_size: 512mb
     ulimits:
       nofile:
@@ -52,7 +66,7 @@ services:
       retries: 5
 
   tracearr-redis:
-    image: redis:8-alpine
+    image: redis:8.12.0-alpine
     container_name: tracearr-redis
     networks:
       docker_network:
@@ -60,6 +74,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped 
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 256m
     command: redis-server --appendonly yes
     volumes:
       - "${DATADIR}/data/tracearr/redis_data:/data"

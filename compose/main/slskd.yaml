@@ -21,3 +21,10 @@ services:
       - "${DATADIR}/data/media/soulsync/downloads:/app/downloads"
       - "${DATADIR}/data/media/music:/music:ro"
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m

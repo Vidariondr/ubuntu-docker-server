@@ -6,6 +6,13 @@ services:
       - no-new-privileges:true
     network_mode: "service:wg-easy15"
     restart: unless-stopped 
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 1g
     environment:
       PUID: ${PUID}
       PGID: ${PGID}

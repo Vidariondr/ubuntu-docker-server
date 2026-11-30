@@ -5,11 +5,17 @@ services:
     networks:
       docker_network:
         ipv4_address: ${IP_ARCANE}
-      socket_proxy:
+      socket_proxy_arcane:
         ipv4_address: ${IP_ARCANE_PROXY}
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     ports:
       - "${ARCANE_PORT}:${ARCANE_PORT}"
     environment:
@@ -18,7 +24,7 @@ services:
       PUID: ${PUID}
       PGID: ${PGID}
       TZ: ${TZ}
-      DOCKER_HOST: "tcp://socket-proxy:${SOCKET_PROXY_PORT}"
+      DOCKER_HOST: "tcp://socket-proxy-arcane:${SOCKET_PROXY_PORT}"
     volumes:
       - "${DOCKERDIR}/appdata/arcane:/app/data"
     cgroup: host

@@ -5,10 +5,17 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       docker_network:
         ipv4_address: ${IP_HOMEPAGE}
-      socket_proxy:
+      socket_proxy_homepage:
+        ipv4_address: ${IP_HOMEPAGE_PROXY}
     ports:
       - "${HOMEPAGE_PORT}:${HOMEPAGE_PORT}"
     volumes:

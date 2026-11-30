@@ -3,6 +3,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 1g
     image: bbilly1/tubearchivist:v0.6.0
     container_name: archivist
     network_mode: "service:gluetun"
@@ -34,7 +41,14 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-    image: redis
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 256m
+    image: redis:8.12.0
     container_name: archivist-redis
     networks:
       docker_network:
@@ -48,6 +62,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 2g
     image: bbilly1/tubearchivist-es:9.5.5
     container_name: archivist-es
     network_mode: "service:gluetun"

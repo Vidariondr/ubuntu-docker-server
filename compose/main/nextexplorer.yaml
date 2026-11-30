@@ -8,6 +8,13 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m
     ports:
       - "${NEXTEXPLORER_EXT_PORT}:${NEXTEXPLORER_INT_PORT}"
     environment:
