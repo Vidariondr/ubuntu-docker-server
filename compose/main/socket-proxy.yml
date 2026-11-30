@@ -5,7 +5,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:
@@ -15,13 +14,11 @@ services:
       socket_proxy_arcane:
         ipv4_address: ${IP_SOCKET_PROXY_ARCANE}
     ports:
-      - "127.0.0.1:${SOCKET_PROXY_PORT}:${SOCKET_PROXY_PORT}" # Do not expose this to the internet with port forwarding
+      - "127.0.0.1:${SOCKET_PROXY_PORT}:${SOCKET_PROXY_PORT}"
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
     environment:
-      # Arcane is a full Docker manager UI: it needs broad read + the
-      # ability to act on containers/images/volumes/networks.
-      - LOG_LEVEL=info # debug,info,notice,warning,err,crit,alert,emerg
+      - LOG_LEVEL=info
       - EVENTS=1
       - PING=1
       - VERSION=1
@@ -52,7 +49,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:
@@ -64,7 +60,6 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
     environment:
-      # Dozzle only lists containers and streams their logs - no write access needed.
       - LOG_LEVEL=info
       - EVENTS=1
       - PING=1
@@ -96,7 +91,6 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:
@@ -108,7 +102,6 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
     environment:
-      # Homepage only needs container list/status for its Docker widget.
       - LOG_LEVEL=info
       - EVENTS=0
       - PING=1

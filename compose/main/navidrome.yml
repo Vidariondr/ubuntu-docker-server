@@ -3,7 +3,6 @@ services:
     container_name: navidrome
     image: deluan/navidrome:0.64.2
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:

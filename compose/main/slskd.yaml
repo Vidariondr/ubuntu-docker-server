@@ -21,7 +21,6 @@ services:
       - "${DATADIR}/data/media/soulsync/downloads:/app/downloads"
       - "${DATADIR}/data/media/music:/music:ro"
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:

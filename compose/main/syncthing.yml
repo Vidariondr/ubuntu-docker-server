@@ -6,7 +6,6 @@ services:
       - no-new-privileges:true
     network_mode: "service:wg-easy15"
     restart: unless-stopped 
-
     logging:
       driver: json-file
       options:

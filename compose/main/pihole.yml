@@ -4,7 +4,6 @@ services:
       docker_network:
         ipv4_address: ${IP_PIHOLE}
     restart: unless-stopped
-
     logging:
       driver: json-file
       options:
