@@ -83,7 +83,7 @@ services:
 
   paperless-gotenberg:
     container_name: paperless-gotenberg
-    image: docker.io/gotenberg/gotenberg:9.10
+    image: docker.io/gotenberg/gotenberg:9.12
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
