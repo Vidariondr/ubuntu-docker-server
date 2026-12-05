@@ -7,9 +7,16 @@
   "configMigration": true,
   "enabledManagers": [
     "docker-compose",
-    "regex"
+    "custom.regex"
   ],
   "packageRules": [
+    {
+      "matchCategories": [
+        "docker"
+      ],
+      "enabled": true,
+      "pinDigests": false
+    },
     {
       "matchPackageNames": ["fireflyiii/core"],
       "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
@@ -19,22 +26,15 @@
       "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})$"
     }
   ],
-  "regexManagers": [
+  "customManagers": [
     {
-      "fileMatch": [
-        "^.*\\.ya?ml$"
-      ],
-      "matchStrings": [
-        "image:\\s*['\"]?(?<depName>[^:]+):(?<currentValue>[^\\s'\"]+)['\"]?"
-      ],
+      "customType": "regex",
+      "managerFilePatterns": ["/^.*\\.ya?ml$/"],
+      "matchStrings": ["image:\\s*['\"]?(?<depName>[^:]+):(?<currentValue>[^\\s'\"]+)['\"]?"],
       "datasourceTemplate": "docker"
     }
   ],
   "includePaths": [
     "**"
-  ],
-  "docker": {
-    "enabled": true,
-    "pinDigests": false
-  }
+  ]
 }
