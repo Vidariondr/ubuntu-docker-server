@@ -9,7 +9,7 @@ services:
         max-size: "10m"
         max-file: "3"
     mem_limit: 1g
-    image: bbilly1/tubearchivist:v0.6.0
+    image: bbilly1/tubearchivist:v0.6.1
     container_name: archivist
     network_mode: "service:gluetun"
     volumes:
