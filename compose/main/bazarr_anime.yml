@@ -1,0 +1,25 @@
+services:
+  bazarr-anime:
+    container_name: bazarr-anime
+    image: lscr.io/linuxserver/bazarr:1.6.2
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 512m
+    networks:
+      docker_network:
+        ipv4_address: ${IP_BAZARR_ANIME}
+    ports:
+      - "${BAZARR_ANIME_EXT_PORT}:${BAZARR_ANIME_INT_PORT}"
+    volumes:
+      - "${DOCKERDIR}/appdata/bazarr_anime:/config"
+      - "${DATADIR}/data/media:/data/media"
+    environment:
+      TZ: ${TZ}
+      PUID: ${PUID}
+      PGID: ${PGID}

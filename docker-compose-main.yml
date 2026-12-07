@@ -66,6 +66,7 @@ include:
   - compose/main/radarr.yml
   - compose/main/radarr_anime.yml
   - compose/main/bazarr.yml
+  - compose/main/bazarr_anime.yml
   - compose/main/profilarr.yml
   - compose/main/prowlarr.yml
   - compose/main/tracearr.yml
