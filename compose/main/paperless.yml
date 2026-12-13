@@ -41,7 +41,7 @@ services:
 
   paperless:
     container_name: paperless
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
