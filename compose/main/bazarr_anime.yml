@@ -1,7 +1,7 @@
 services:
   bazarr-anime:
     container_name: bazarr-anime
-    image: lscr.io/linuxserver/bazarr:1.6.2
+    image: lscr.io/linuxserver/bazarr:1.6.3
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
