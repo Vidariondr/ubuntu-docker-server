@@ -12,7 +12,7 @@ services:
         max-size: "10m"
         max-file: "3"
     mem_limit: 512m
-    image: qmcgaw/gluetun:v3.41.3
+    image: qmcgaw/gluetun:v3.41.4
     container_name: gluetun_slskd
     cap_add:
       - NET_ADMIN
