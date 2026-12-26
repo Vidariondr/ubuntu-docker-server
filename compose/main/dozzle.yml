@@ -1,7 +1,7 @@
 services:
   dozzle:
     container_name: dozzle
-    image: amir20/dozzle:v11.6.3
+    image: amir20/dozzle:v11.6.7
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
